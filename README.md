@@ -21,7 +21,7 @@ Y gestiona las tres tablas de la especificación (pestañas Registros base / Con
 ## Puesta en marcha
 1. Ejecuta `database/schema.sql` y luego `database/campos_modulos.sql` en el SQL Editor de Supabase.
 2. `php -S localhost:8000` dentro de esta carpeta y abre http://localhost:8000
-3. (Opcional) variables de entorno `SUPABASE_URL` y `SUPABASE_KEY` para no usar las de `config/config.php`.
+3. Para publicar, configura `SUPABASE_URL` y `SUPABASE_SECRET_KEY` en las variables privadas del servidor. No guardes la clave secreta en GitHub.
 
 Al abrir la web, crea una cuenta o inicia sesión con usuario/correo y contraseña. Las cuentas nuevas se registran como operador; las contraseñas se guardan con hash.
 
@@ -31,9 +31,9 @@ Rutas: `?ruta=modulos`, `?ruta=modulo&n=1&tab=base|config|rel`, `?ruta=reportes`
 
 ## Publicación en Internet
 
-GitHub guarda el código; para ejecutar PHP puedes conectar este repositorio a un servicio Docker como Render. El `Dockerfile` de esta carpeta instala PHP 8.3, Apache y `mbstring`, y escucha en el puerto 10000. En Render configura `SUPABASE_URL` y `SUPABASE_KEY` como variables de entorno.
+GitHub guarda el código; para ejecutar PHP puedes conectar este repositorio a un servicio Docker como Render. El `Dockerfile` de esta carpeta instala PHP 8.3, Apache y `mbstring`, y escucha en el puerto 10000. En Render configura `SUPABASE_URL` y `SUPABASE_SECRET_KEY` como variables de entorno.
 
-Antes de publicar, revisa las políticas RLS de Supabase. No uses `database/politicas_rls.sql` en un sitio público: permite lectura y escritura anónimas en las tablas de la aplicación.
+Antes de publicar, configura `SUPABASE_SECRET_KEY` en el servidor y ejecuta `database/politicas_rls.sql` para cerrar el acceso directo de usuarios anónimos y autenticados. La clave secreta sólo debe quedar en la configuración privada del servidor.
 
 ## Novedades de la versión 1.2.0
 - **Panel de control** (`?ruta=panel`): indicadores, gráfico de barras y dona con el total de registros por módulo (CSS puro, sin librerías; datos en caché de sesión 2 min).

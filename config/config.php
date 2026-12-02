@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 /**
  * Configuración general de SISTEMA 18.
- * Las credenciales pueden definirse como variables de entorno
- * (SUPABASE_URL y SUPABASE_KEY); si no existen se usan los valores de abajo.
+ * En producción usa SUPABASE_SECRET_KEY desde el entorno del servidor.
+ * SUPABASE_KEY se conserva como clave publicable para desarrollo local.
  */
 
 define('APP_VERSION', '1.4.0');
@@ -12,7 +12,9 @@ define('BASE_PATH', dirname(__DIR__));
 define('APP_PATH', BASE_PATH . '/app');
 
 define('SUPABASE_URL', getenv('SUPABASE_URL') ?: 'https://lhngvduuluuivsaomsab.supabase.co');
-define('SUPABASE_KEY', getenv('SUPABASE_KEY') ?: 'sb_publishable_fGez5oPjZW5CyanP5Ccj2A_tya-tekY');
+$claveSecreta = getenv('SUPABASE_SECRET_KEY') ?: getenv('SUPABASE_SERVICE_ROLE_KEY') ?: '';
+define('SUPABASE_KEY', $claveSecreta ?: (getenv('SUPABASE_KEY') ?: 'sb_publishable_fGez5oPjZW5CyanP5Ccj2A_tya-tekY'));
+define('SUPABASE_USA_CLAVE_SECRETA', $claveSecreta !== '');
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

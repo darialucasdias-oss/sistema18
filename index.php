@@ -43,6 +43,11 @@ if (empty($_SESSION['usuario_id']) && $ruta !== 'inicio') {
     exit;
 }
 
+if ($ruta === 'usuarios' && ($_SESSION['usuario_rol'] ?? '') !== 'administrador') {
+    http_response_code(403);
+    exit('Sólo una cuenta administradora puede gestionar usuarios.');
+}
+
 switch ($ruta) {
     case 'inicio':
         (new InicioController())->inicio();

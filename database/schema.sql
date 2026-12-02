@@ -34,5 +34,5 @@ end $$;
 -- Hace visibles las tablas nuevas a la API REST
 notify pgrst, 'reload schema';
 
--- NOTA DE SEGURIDAD: la app usa la clave pública (anon) sin inicio de sesión.
--- Para producción activa RLS (alter table ... enable row level security) y define políticas.
+-- NOTA DE SEGURIDAD: la app debe usar SUPABASE_SECRET_KEY sólo desde el servidor.
+-- Ejecuta database/politicas_rls.sql para activar RLS y retirar políticas abiertas.

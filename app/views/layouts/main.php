@@ -39,9 +39,11 @@ $nombreUsuario = (string)($_SESSION['usuario_nombre'] ?? $_SESSION['usuario_logi
 
         <div class="menu-titulo">SISTEMA</div>
 
-        <a href="<?= e(enlace(['ruta' => 'usuarios'])) ?>" class="menu-link <?= $menu('usuarios') ?>">
-            <i data-lucide="users"></i><span class="menu-texto">Usuarios</span>
-        </a>
+        <?php if (($_SESSION['usuario_rol'] ?? '') === 'administrador'): ?>
+            <a href="<?= e(enlace(['ruta' => 'usuarios'])) ?>" class="menu-link <?= $menu('usuarios') ?>">
+                <i data-lucide="users"></i><span class="menu-texto">Usuarios</span>
+            </a>
+        <?php endif; ?>
         <a href="<?= e(enlace(['ruta' => 'reportes'])) ?>" class="menu-link <?= $menu('reportes') ?>">
             <i data-lucide="chart-column"></i><span class="menu-texto">Reportes</span>
         </a>

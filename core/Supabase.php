@@ -35,6 +35,12 @@ final class Supabase
             'Prefer: return=representation',
         ];
 
+        // Las claves secretas nuevas van sólo en apikey. La clave JWT antigua
+        // service_role también necesita Authorization para aplicar su rol elevado.
+        if (SUPABASE_USA_CLAVE_SECRETA && str_starts_with(SUPABASE_KEY, 'eyJ')) {
+            $cabeceras[] = 'Authorization: Bearer ' . SUPABASE_KEY;
+        }
+
         $opciones = [
             'http' => [
                 'method'        => $metodo,
